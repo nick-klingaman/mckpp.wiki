@@ -27,3 +27,8 @@ MC-KPP has been configured to run coupled to the MetUM regional atmospheric conf
 
 ### Global climate suites for sensitivity experiments
 
+Example MetUM-GOML suites that run sensitivity experiments to change the coupling region or the ocean mean state.
+
+* ``u-bl506`` - MetUM-GOML3 at N96 that adds a 3-year repeating ENSO cycle on top of the standard ocean climatology.  Uses the heat and salt corrections computed from ``u-bk451`` relaxation simulation.
+* ``u-bl598`` - As u-bl506, but at N216 and using the ``u-bj838`` relaxation simulation.
+* ``u-be408`` - MetUM-GOML3 at N96 with the ocean constrained to the MetUM-GC3 ocean mean state, rather than the standard ocean climatology.  Uses the heat and salt corrections from the ``u-be222`` simulation.
