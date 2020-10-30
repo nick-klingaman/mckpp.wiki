@@ -53,3 +53,6 @@ If your ocean tempearture and salinity climatologies are monthly (or longer) mea
 3. ensure that ``ndt_interp_ocnt`` and ``ndt_interp_sal`` are set to the number of timesteps between interpolation steps (e.g., 24 for daily interpolation with a 1 hour timestep)
 
 Note that MC-KPP does not currently support interpolating SST or bottom-layer temperature in time, as these are single-level fields and the interpolation was introduced to reduce disk-space requirements for the vertically resolved temperature and salinity fields.
+
+### 4. Run your MetUM-GOML relaxation simulation
+
