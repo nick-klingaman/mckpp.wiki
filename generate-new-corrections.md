@@ -10,12 +10,28 @@ Typically, you need to generate new heat and salt corrections for MetUM-GOML bec
 To generate new corrections, follow this workflow:
 
 ### 1. Prepare your ocean climatologies
-MC-KPP requires that the ocean temperature and salinity climatologies be on the same horizontal and vertical grid as MC-KPP.  The climatologies can be regional or global, but if they are regional then the region must be at least as large as the MC-KPP coupling domain.  Nearest-neighbour interpolation in the horizontal and linear interpolation in the vertical are normally sufficient.  
+MC-KPP requires that the ocean temperature and salinity climatologies be on the same horizontal and vertical grid as MC-KPP.  The climatologies can be regional or global, but if they are regional then the region must be at least as large as the MC-KPP coupling domain.  Nearest-neighbour interpolation in the horizontal and linear interpolation in the vertical are normally sufficient.
+
+For horizontal interpolation, you should ensure that your ocean temperature and salinity climatologies contain valid data at all MetUM gridpoints that are at least partially ocean (where land fraction is less than 1.0).  MC-KPP runs at all gridpoints that are at least partially ocean.  Missing values in temperature and salinity climatologies will cause the model to crash with NaN values in the output.  Extrapolation along the coasts is normally sufficient.
 
 For vertical interpolation, ``kpp_utils`` contains a function ``interpolate_to_kppvgrid`` that will read the MC-KPP vertical grid ancillary file and linearly interpolate your temperature or salinity field to vertical grid.  The function requires temperature and salinity data in the form of an iris cube.
 
-Typically, we use ocean climatologies that are either monthly means or temporally smoothed daily values (e.g., 31-day running means).  High-frequency variability in the ocean climatology can lead to high-frequency variability in the heat and salt corrections, which can make the corrections less effective.  If you use monthly means, then you can either interpolate these to daily values yourself, or provide the monthly means to KPP and enable the relevant options to interpolate in time (see below).  In either case, you *must* first adjust the monthly values so that the interpolation to daily values preserves the original monthly mean.  This is sometimes called the "AMIP correction"; see Taylor et al. (2000).
+Typically, we use ocean climatologies that are either monthly means or temporally smoothed daily values (e.g., 31-day running means).  High-frequency variability in the ocean climatology can lead to high-frequency variability in the heat and salt corrections, which can make the corrections less effective.  If you use monthly means, then you can either interpolate these to daily values yourself, or provide the monthly means to KPP and enable the relevant options to interpolate in time (see below).  In either case, you *must* first adjust the monthly values so that the interpolation to daily values preserves the original monthly mean.  This is sometimes called the "AMIP correction"; see [[ Taylor et al. (2000) | https://pcmdi.llnl.gov/report/pdf/60.pdf?id=86 ]].  ``kpp_utils`` contains a function ``compute_amip_means`` to help you with this.  The function requires input data in the form of an iris cube.  There is also a function to interpolate from monthly to daily values, called ``interp_mmeans_dmeans``.
 
-(``l_interp_ocnt`` and ``l_interp
+Note that your climatologies need not be a single 12-month seasonal cycle.
 
+### 2. Prepare your ancillary files
+
+You will need to add/replace four ancillary files in the MetUM-GOML simulation.  Create these files and follow the variable and dimension name specifications in the [[ documentation | https://puma.nerc.ac.uk/trac/KPP_ocean/wiki/AncillaryFiles ]].
+
+* Ocean temperature 
+* Ocean salinity 
+* SST
+* Bottom-layer temperature (for no-flux boundary condition).  Typically this is the temperature at the level closest to 1000m.
+
+Note that the SST and bottom-layer temperature must be in separate files from the ocean temperature dataset, even though the ocean temperature dataset also contains these data.  MC-KPP does not read SST and bottom-layer temperature from the ocean temperature dataset.
+
+### 3. Configure a MetUM-GOML relaxation simulation
+
+Copy an existing relaxation simulation at your chosen resolution, assuming one exists; see [[the list of standard suites | standard-suites]]
 
