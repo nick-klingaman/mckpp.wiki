@@ -10,6 +10,18 @@ _Status_: Essential for global simulations to minimise drift in ocean salinity
 _Description_: Read a global SST (or ice) field and persist that as the climatological SST (or ice) or SST (or ice) anomaly through the simulation.  
 _Status_: Essential for initialised forecast simulations, where the initial SST and sea ice needs to be persisted through the forecast (either in uncoupled regions, or in the coupling region as a sensitivity experiment).  In these runs, the SST and ice are read in from the initial ocean analysis, rather than in separate files provided by the user (as in climate simulations).
 
+* _Options_: ``L_INTERP_FCORR``, ``ndt_interp_fcorr``, ``L_INTERP_SFCORR``, ``ndt_interp_sfcorr``  
+_Description_: Interpolate heat and salt corrections in time.
+_Status_: Required so that the user can give monthly data for these (significant disk-space savings) and have MC-KPP interpolate them to daily means.
+
+* _Options_: ``initflux_file``
+_Description_: Add namelist option to control filename for initial surface fluxes in MetUM coupled case.  
+_Status_: Required to specify a filename for the initial surface fluxes.  MetUM sends zeros for surface fluxes at the first timestep (at least in some UM versions), so we built an initial surface flux file that MC-KPP could read.
+
+* _Options_: ``output_file``, ``output_dir``  
+_Description_: Improved processing of output file names.  
+_Status_: Allows the user to redirect MC-KPP output to another directory, or alter default filename pattern.  Required to write MC-KPP output to a directory other than the directory holding the MC-KPP executable.
+
 ### Likely to be useful
 
 * _Options_: ``L_EKMAN_PUMP``, ``max_ekman_depth``, ``max_ekadv_depth``   
@@ -24,6 +36,9 @@ _Status_: Likely to be useful to anyone who does not need a vertically resolved 
 _Description_: Smooth SSTs  
 _Status_: Allows MC-KPP to smooth SSTs spatially before returning them to the atmosphere.  Useful for sensitivity experiments on the role of SST gradients.  Likely to be used beyond the project for which it was initially implemented.
 
+* _Options_: ``L_SST_LAG``, ``L_SST_LAG_FUDGE``, ``sst_lag_len``  
+_Description_: Add ability to send lagged SST through the coupler's normal SST field, using L_SST_LAG and sst_lag_len (timesteps to update lagged SST).  
+_Status_: As above, but allows SSTs to be smoothed in time.  Useful for sensitivity experiments on the role of SST variability.
 ### Maybe useful
 
 * _Options_: ``L_RELAX_INIT``  
@@ -33,6 +48,10 @@ _Status_: May be useful for initialised forecast experiments, for which the user
 * _Options_: ``L_RELAX_FILE``  
 _Description_: Added ability to read a netCDF file of gridded relaxation timescales. The same timescale applies to all relaxed quantities. Values in days.  
 _Status_: May be useful for targeted relaxation experiments, to vary the timescale at the gridpoint scale instead of by latitude row (standard option)
+
+* _Options_: ``L_UPD_FLUXDATA``
+_Description_: Add option to update surface forcing data (TRUE by default). 
+_Status_: I think this was added to make the opposite possible: not updating the data!  Could be useful for testing forced (MC-KPP only) simulations.
 
 ### Unlikely to be useful
 
@@ -51,3 +70,8 @@ _Status_: Implemented for an intercomparison project in 2015 and unlikely to be 
 * _Options_: ``L_VARY_OPT``, ``L_PERIODIC_OPT``, ``ndtupdopt``, ``opt_period``  
 _Description_: Added ability to vary optical properties in time, via a netCDF file containing Rfac, h1, and h2.  Internally, Jerlov water types are now used only to set values of Rfac, h1 and h2 in kpp_3d_fields (and kpp_2d_fields by extension).   
 _Status_: Implemented for a sensitivity experiment for the BoBBLE project, to add time-varying optical properties of seawater.  Unlikely to be used again.
+
+* _Options_: ``L_RELAX_CURR``, ``relax_curr_in`` , ``L_UPD_CURR``, ``L_PERIODIC_CURR``, ``curr_file``, ``curr_period``, ``ndtupdcurr``
+_Description_: Relax profiles of currents to specified climatology. Replaces previous option to read surface (only) currents directly from input file.
+_Status_: I don't think anyone has used these.
+
