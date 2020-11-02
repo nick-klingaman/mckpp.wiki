@@ -6,15 +6,15 @@ Missing MC-KPP namelist options in the F90 branch of the code
 _Description_: Enables distribution of river runoff to coupled gridpoints. River runoff passed from the atmosphere is accumulated over the coupled domain, then returned to all coupled ocean gridpoints equally as an increment to the freshwater flux.  
 _Status_: Essential for global simulations to minimise drift in ocean salinity
 
-* _Options_: ``L_PERSIST_SST``, ``L_PERSIST_SST_ANOM``, ``L_PERSIST_ICE``, ``L_PERSIST_ICE_ANOM``
+* _Options_: ``L_PERSIST_SST``, ``L_PERSIST_SST_ANOM``, ``L_PERSIST_ICE``, ``L_PERSIST_ICE_ANOM``  
 _Description_: Read a global SST (or ice) field and persist that as the climatological SST (or ice) or SST (or ice) anomaly through the simulation.  
 _Status_: Essential for initialised forecast simulations, where the initial SST and sea ice needs to be persisted through the forecast (either in uncoupled regions, or in the coupling region as a sensitivity experiment).  In these runs, the SST and ice are read in from the initial ocean analysis, rather than in separate files provided by the user (as in climate simulations).
 
 * _Options_: ``L_INTERP_FCORR``, ``ndt_interp_fcorr``, ``L_INTERP_SFCORR``, ``ndt_interp_sfcorr``  
-_Description_: Interpolate heat and salt corrections in time.
+_Description_: Interpolate heat and salt corrections in time.  
 _Status_: Required so that the user can give monthly data for these (significant disk-space savings) and have MC-KPP interpolate them to daily means.
 
-* _Options_: ``initflux_file``
+* _Options_: ``initflux_file``  
 _Description_: Add namelist option to control filename for initial surface fluxes in MetUM coupled case.  
 _Status_: Required to specify a filename for the initial surface fluxes.  MetUM sends zeros for surface fluxes at the first timestep (at least in some UM versions), so we built an initial surface flux file that MC-KPP could read.
 
@@ -49,8 +49,8 @@ _Status_: May be useful for initialised forecast experiments, for which the user
 _Description_: Added ability to read a netCDF file of gridded relaxation timescales. The same timescale applies to all relaxed quantities. Values in days.  
 _Status_: May be useful for targeted relaxation experiments, to vary the timescale at the gridpoint scale instead of by latitude row (standard option)
 
-* _Options_: ``L_UPD_FLUXDATA``
-_Description_: Add option to update surface forcing data (TRUE by default). 
+* _Options_: ``L_UPD_FLUXDATA``  
+_Description_: Add option to update surface forcing data (TRUE by default).  
 _Status_: I think this was added to make the opposite possible: not updating the data!  Could be useful for testing forced (MC-KPP only) simulations.
 
 ### Unlikely to be useful
@@ -71,7 +71,7 @@ _Status_: Implemented for an intercomparison project in 2015 and unlikely to be 
 _Description_: Added ability to vary optical properties in time, via a netCDF file containing Rfac, h1, and h2.  Internally, Jerlov water types are now used only to set values of Rfac, h1 and h2 in kpp_3d_fields (and kpp_2d_fields by extension).   
 _Status_: Implemented for a sensitivity experiment for the BoBBLE project, to add time-varying optical properties of seawater.  Unlikely to be used again.
 
-* _Options_: ``L_RELAX_CURR``, ``relax_curr_in`` , ``L_UPD_CURR``, ``L_PERIODIC_CURR``, ``curr_file``, ``curr_period``, ``ndtupdcurr``
-_Description_: Relax profiles of currents to specified climatology. Replaces previous option to read surface (only) currents directly from input file.
+* _Options_: ``L_RELAX_CURR``, ``relax_curr_in`` , ``L_UPD_CURR``, ``L_PERIODIC_CURR``, ``curr_file``, ``curr_period``, ``ndtupdcurr``  
+_Description_: Relax profiles of currents to specified climatology. Replaces previous option to read surface (only) currents directly from input file.  
 _Status_: I don't think anyone has used these.
 
