@@ -73,3 +73,4 @@ Typically, we start MetUM-GOML simulations in September or December and discard 
 
 ### 5. Build the climatological corrections
 
+From the output of your relaxation simulation, build climatological heat and salt corrections.  These should be of equal length to the temperature and salinity climatologies you provided.  You can place the heat and salt corrections in the same file, or use separate files.  Note that the variable names MC-KPP expects for the heat and salt corrects differ from the variable names provided in the MC-KPP output of these corrections from the relaxation simulations.  Ensure that your files conform to the specification in the [[ documentation | https://puma.nerc.ac.uk/trac/KPP_ocean/wiki/AncillaryFiles ]].
