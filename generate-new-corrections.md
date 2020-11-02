@@ -73,4 +73,28 @@ Typically, we start MetUM-GOML simulations in September or December and discard 
 
 ### 5. Build the climatological corrections
 
-From the output of your relaxation simulation, build climatological heat and salt corrections.  These should be of equal length to the temperature and salinity climatologies you provided.  You can place the heat and salt corrections in the same file, or use separate files.  Note that the variable names MC-KPP expects for the heat and salt corrects differ from the variable names provided in the MC-KPP output of these corrections from the relaxation simulations.  Ensure that your files conform to the specification in the [[ documentation | https://puma.nerc.ac.uk/trac/KPP_ocean/wiki/AncillaryFiles ]].
+From the output of your relaxation simulation, build climatological heat and salt corrections.  These should be of equal length to the temperature and salinity climatologies you provided.  Typically, in addition to averaging over all years (or all cycles if using multi-annual temperature and salinity climatologies), we smooth the resulting daily corrections with a 31-day running mean to remove high-frequency variability.  You can also provide monthly-mean corrections and ask MC-KPP to interpolate these to daily means; see the options in section 6 below.  If you use monthly-mean corrections, you must follow the AMIP method to adjust the monthly values so that the daily interpolation preserves the original monthly means.
+
+You can place the heat and salt corrections in the same file, or use separate files.  Note that the variable names MC-KPP expects for the heat and salt corrects differ from the variable names provided in the MC-KPP output of these corrections from the relaxation simulations.  Ensure that your files conform to the specification in the [[ documentation | https://puma.nerc.ac.uk/trac/KPP_ocean/wiki/AncillaryFiles ]].
+
+Once you have these files, you are ready to use them in a free-running MetUM-GOML simulation.
+
+### 6. Perform a free-running MetUM-GOML simulation
+
+You can either copy an existing MetUM-GOML free-running simulation from [[the list of standard suites | rose-suites]], or copy your relaxation simulation and disable the relaxation options.  If you do the latter, you can also disable the output of the temperature and salinity correction terms, to save disk space.
+
+Ensure that MC-KPP is configured to read and apply your temperature and salinity corrections:
+
+In the "Temperature Corrections" panel:  
+* Enable ``l_fcorr_withz`` 
+* Set ``fcorrin_file`` to the path to your temperature correction file
+* Enable ``l_upd_fcorr`` (unless you want to use a fixed correction that does not vary in time)
+* Set ``ndtupdfcorr`` to the number of MC-KPP timesteps between points in your temperature correction file (e.g., 24 for daily means or 720 for monthly means, if using a 1hr MC-KPP timestep).
+* If your correction is periodic in time, enable ``l_periodic_fcorr`` and set ``fcorr_period`` to the period (in days)
+* If you want MC-KPP to interpolate your correction in time, enable ``l_interp_fcorr`` and set ``ndt_interp_fcorr`` to the number of MC-KPP timesteps between interpolate steps (e.g., 24 for daily interpolation, if using a 1hr MC-KPP timestep).
+
+Make the same changes in the "Salinity Corrections" panel for the salinity corrections.
+
+Note that in some free-running simulations, it is useful to place a weak (~360-day) relaxation on temperature and salinity, to minimise model drift.  If you find that your corrections do not maintain the mean state you desire, and you are willing to accept reduced inter-annual ocean variability in your simulation, then you may find such a weak relaxation helpful.
+
+Most MetUM-GOML free-running simulations can be integrated for decades with minimal model drift.
