@@ -33,7 +33,9 @@ Note that the SST and bottom-layer temperature must be in separate files from th
 
 ### 3. Configure a MetUM-GOML relaxation simulation
 
-Copy an existing relaxation simulation at your chosen resolution, assuming one exists; see [[the list of standard suites | rose-suites]].  Add the paths to your ancillary files and configure the options to update them, if necessary:
+a. Copy an existing relaxation simulation suite at your chosen resolution, assuming one exists; see [[the list of standard suites | rose-suites]].  
+
+b. Add the paths to your ancillary files and configure the options to update them, if necessary:
 
 Under KPP Namelist -> Forcing Datasets
 * Ocean temperature: ``ocnt_file``
@@ -43,16 +45,31 @@ Under KPP Namelist -> Forcing Datasets
 Under KPP Namelist -> Coupling Controls
 * SST: ``sstin_file``
 
-If you want MC-KPP to treat your climatologies as periodic in time, then ensure that the options ``l_periodic_climsst``, ``l_periodic_bottom_temp``, ``l_periodic_ocnt`` and ``l_periodic_sal`` are enabled.  
+c. If you want MC-KPP to treat your climatologies as periodic in time, then ensure that the options ``l_periodic_climsst``, ``l_periodic_bottom_temp``, ``l_periodic_ocnt`` and ``l_periodic_sal`` are enabled.  These are in the same panels as the options above for each variable.
 
-If your climatologies are not a single annual cycle (360 days), then you will need to adjust the periods ``sal_period``, ``ocnt_period``, ``climsst_period` and ``bottom_temp_period`` to be equal to the length of your climatologies.  Note that MC-KPP does not assume that the period is equal to the length of the time dimension in the file, to allow you to provide a climatology with more data than you require.
+d. If your climatologies are not a single annual cycle (360 days), then you will need to adjust the periods ``sal_period``, ``ocnt_period``, ``climsst_period` and ``bottom_temp_period`` to be equal to the length of your climatologies (in days).  Note that MC-KPP does not assume that the period is equal to the length of the time dimension in the file.  These are in the same panels as the options above for each variable.
 
-If your ocean tempearture and salinity climatologies are monthly (or longer) means and you want MC-KPP to interpolate to daily data, then you should:
-1. set ``l_interp_ocnt`` and ``l_interp_sal`` to ``TRUE``.
-2. change the number of timesteps between updates to the dataset, ``ndtupdocnt`` and ``ndtupdsal``, to be the number of ocean model timesteps between values in your data.  The typical timestep is 1 hour, or 720 timesteps per 30-day month.
-3. ensure that ``ndt_interp_ocnt`` and ``ndt_interp_sal`` are set to the number of timesteps between interpolation steps (e.g., 24 for daily interpolation with a 1 hour timestep)
+e. If your ocean tempearture and salinity climatologies are monthly (or longer) means and you want MC-KPP to interpolate to daily data, then you should:
+* set ``l_interp_ocnt`` and ``l_interp_sal`` to ``TRUE``.
+* change the number of timesteps between updates to the dataset, ``ndtupdocnt`` and ``ndtupdsal``, to be the number of ocean model timesteps between values in your data.  The typical timestep is 1 hour, or 720 timesteps per 30-day month.
+* ensure that ``ndt_interp_ocnt`` and ``ndt_interp_sal`` are set to the number of timesteps between interpolation steps (e.g., 24 for daily interpolation with a 1 hour timestep)
 
-Note that MC-KPP does not currently support interpolating SST or bottom-layer temperature in time, as these are single-level fields and the interpolation was introduced to reduce disk-space requirements for the vertically resolved temperature and salinity fields.
+These options are in the "Temperature Corrections" and "Salinity Corrections" panels for temperature and salinity, respectively.
+
+Note that MC-KPP does not support interpolating SST or bottom-layer temperature in time, as these are single-level fields and the interpolation was introduced to reduce disk-space requirements for the vertically resolved temperature and salinity fields.  These should be provided as daily means.
+
+f. Make sure that the relaxation of ocean temperature and salinity is enabled, through the following options under "Relaxation and Advection":  
+* ``l_relax_ocnt``
+* ``l_relax_sal``
+* ``relax_ocnt_in`` and ``relax_sal_in`` take a list of the relaxation timescale (in days) for each latitude row.  You can use Fortran namelist notation (e.g., 200*15 is 15 days for 200 latitude rows).
+
+g. Make sure that MC-KPP is configured to output daily mean temperature and salinity increments that you need to compute the climatological corrections.  These are 3D outputs 17 and 22; see the list [[ https://puma.nerc.ac.uk/trac/KPP_ocean/wiki/DiagnosticList | Here ]].  You can configure daily-mean output of these increments by setting elements 17 and 22 of ``ndt_varout_mean`` to 24 (assuming a 1hr MC-KPP timestep).
 
 ### 4. Run your MetUM-GOML relaxation simulation
+
+To build climatological temperature and salinity corrections, you should run your relaxation simulation for a length equal to at least 10 times the length of your temperature and salinity climatologies.  This is important to sample a range of coupled atmospere-ocean states, across which you can average to create the climatological correction.  For instance, if your climatologies are a single 12-month seasonal cycle, then you should run a 10-year simulation.  If your climatologies include a repeating 3-yr ENSO cycle, then you should run a 30-year simulation.
+
+Typically, we start MetUM-GOML simulations in September or December and discard the partial first year of the simulation, to allow the atmosphere and ocean to adjust.
+
+### 5. Build the climatological corrections
 
