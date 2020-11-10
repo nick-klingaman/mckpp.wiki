@@ -30,7 +30,7 @@ For climate experiments, the standard practice is to couple at all ocean gridpoi
 * Part of one of the following inland seas: Caspian Sea, Lake Baikal, Lake Victoria, Red Sea, Persian Gulf, Black Sea, Great Lakes.
 * Flanked on both sides (in either the x or y direction) by uncoupled gridpoints, after the masks above are applied.
 
-After removing those uncoupled gridpoints, the oceanic boundaries between coupled and uncoupled regions (i.e., not the coastlines, but the places where coupled and uncoupled ocean meet) are smoothed, so that the coupling weight progresses linearly from 1.0 to 0.0 over a distance of approximately 8 degrees (5 points at N96, 12 points at N216 and 40 points at N512).  As this smoothing has to be applied in x and y directions, a repeating discontinuity sweep is applied to ensure that the coupling weight is smooth.
+After removing those uncoupled gridpoints, the oceanic boundaries between coupled and uncoupled regions (i.e., not the coastlines, but the places where coupled and uncoupled ocean meet) are smoothed, so that the coupling weight progresses linearly from 1.0 to 0.0 over a distance of approximately 8 degrees: 5 points at N96, 12 points at N216 and 30 points at N512.  As this smoothing has to be applied in x and y directions, a repeating discontinuity sweep is applied to ensure that the coupling weight is smooth.
 
 The python script `kpp_cplwght_seaice.py` demonstrates these steps and can be used as a template to create your own coupling weight file.
 
@@ -43,4 +43,17 @@ To alter the coupled region, you will need to produce a new coupling weight anci
 * If you wish to remove coupling within a rectangular region, you can generate a coupling-weight file for the region you wish to remove (as though you were going to couple within it), then subtract this from the standard near-global coupling-weight ancillary file to generate your coupling-weight file.
 * If your region is non-rectangular, you will be largely on your own, but you can still use the `kpp_cplwght_seaice.py` script as a guide (e.g., for smoothing at the boundaries and removing inland basins).
 
-### 
+The `kpp_cplwght_seaice.py` script requires the MetUM land-fraction file (in netCDF) and a sea-ice climatology.  Both of these must be at the same horizontal resolution as MC-KPP.
+
+### Altering the MC-KPP horizontal domain
+
+If your new coupling region fits entirely inside the standard near-global coupling region (i.e., you are not extending the near-global coupling region to the north or south), then you do not need to follow this step.  You may still wish to follow it to reduce the memory MC-KPP requires, particularly if you are running at a high horizontal resolution (higher than N216).
+
+If you need to change the horizontal domain, you should follow [[ these instructions | Change-horizontal-domain ]].  The ``kpp_cplwght_seaice.py`` script will output the values of the various MC-KPP parameters that you need for those instructions, if you use that script.
+
+### Running with your new coupling-weight file
+
+To include your new coupling-weight ancillary file, you will need to add the path to the file in the MetUM-GOML Rose suite under:
+"KPP Namelist" --> "Coupling Controls" --> "cplwght_file"
+
+Also, make sure that "l_cplwght" in the same panel is set to TRUE.
