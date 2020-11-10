@@ -51,7 +51,7 @@ If your new coupling region fits entirely inside the standard near-global coupli
 
 If you need to change the horizontal domain, you should follow [[ these instructions | Change-horizontal-domain ]].  The ``kpp_cplwght_seaice.py`` script will output the values of the various MC-KPP parameters that you need for those instructions, if you use that script.
 
-### Running with your new coupling-weight file
+## Running with your new coupling-weight file
 
 To include your new coupling-weight ancillary file, you will need to add the path to the file in the MetUM-GOML Rose suite under:
 "KPP Namelist" --> "Coupling Controls" --> "cplwght_file"
