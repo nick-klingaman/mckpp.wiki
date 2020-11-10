@@ -49,7 +49,7 @@ The `kpp_cplwght_seaice.py` script requires the MetUM land-fraction file (in net
 
 If your new coupling region fits entirely inside the standard near-global coupling region (i.e., you are not extending the near-global coupling region to the north or south), then you do not need to follow this step.  You may still wish to follow it to reduce the memory MC-KPP requires, particularly if you are running at a high horizontal resolution (higher than N216).
 
-If you need to change the horizontal domain, you should follow [[ these instructions | Change-horizontal-domain ]].  The ``kpp_cplwght_seaice.py`` script will output the values of the various MC-KPP parameters that you need for those instructions, if you use that script.
+If you need to change the horizontal domain, you should follow [[ these instructions | Change-the-horizontal-domain ]].  The ``kpp_cplwght_seaice.py`` script will output the values of the various MC-KPP parameters that you need for those instructions, if you use that script.
 
 ## Running with your new coupling-weight file
 
