@@ -30,3 +30,17 @@ For climate experiments, the standard practice is to couple at all ocean gridpoi
 * Part of one of the following inland seas: Caspian Sea, Lake Baikal, Lake Victoria, Red Sea, Persian Gulf, Black Sea, Great Lakes.
 * Flanked on both sides (in either the x or y direction) by uncoupled gridpoints, after the masks above are applied.
 
+After removing those uncoupled gridpoints, the oceanic boundaries between coupled and uncoupled regions (i.e., not the coastlines, but the places where coupled and uncoupled ocean meet) are smoothed, so that the coupling weight progresses linearly from 1.0 to 0.0 over a distance of approximately 8 degrees (5 points at N96, 12 points at N216 and 40 points at N512).  As this smoothing has to be applied in x and y directions, a repeating discontinuity sweep is applied to ensure that the coupling weight is smooth.
+
+The python script `kpp_cplwght_seaice.py` demonstrates these steps and can be used as a template to create your own coupling weight file.
+
+### Creating a coupling weight file
+
+To alter the coupled region, you will need to produce a new coupling weight ancillary, with the dimensions and variables named as described in the [[ MC-KPP documentation | https://puma.nerc.ac.uk/trac/KPP_ocean/wiki/AncillaryFiles#CplWght ]].  Exactly how you create this file will depend on the nature of your region:
+
+* If you wish to couple at all ocean points within a rectangular region, you can start from the `kpp_cplwght_seaice.py` script and modify it accordingly.  
+* If you wish to couple over several rectangles, you can run the script several times, once for each rectangle, and add the resulting coupling weights (as long as the rectangles do not overlap).
+* If you wish to remove coupling within a rectangular region, you can generate a coupling-weight file for the region you wish to remove (as though you were going to couple within it), then subtract this from the standard near-global coupling-weight ancillary file to generate your coupling-weight file.
+* If your region is non-rectangular, you will be largely on your own, but you can still use the `kpp_cplwght_seaice.py` script as a guide (e.g., for smoothing at the boundaries and removing inland basins).
+
+### 
