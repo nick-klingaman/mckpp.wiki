@@ -20,3 +20,13 @@ MC-KPP returns an SST to the atmospheric model at all ocean gridpoints, _regardl
 * At gridpoints at which the coupling weight is exactly 1.0, MC-KPP returns its predicted SST.
 * At gridpoints at which the coupling weight is between 0.0 and 1.0, MC-KPP returns a linearly weighted combination of the predicted and climatological SST.  The value of the coupling weight determines the weight given to the predicted (coupled) SST (hence the name).
 
+If the user does not provide a coupling-weight ancillary file, all ocean gridpoints are assumed to be coupled.
+
+### Standard practice
+
+For climate experiments, the standard practice is to couple at all ocean gridpoints that are not:
+
+* Covered by sea-ice for a critical fraction of the year in an observed sea-ice climatology, defined to be ten days per year of full coverage (or the equivalent in partial coverage, e.g. 50% covered for 20 days).  We typically use the Reynolds sea-ice climatology from the AMIP dataset.  We do not couple over these points because KPP does not include an interactive sea-ice model.
+* Part of one of the following inland seas: Caspian Sea, Lake Baikal, Lake Victoria, Red Sea, Persian Gulf, Black Sea, Great Lakes.
+* Flanked on both sides (in either the x or y direction) by uncoupled gridpoints, after the masks above are applied.
+
