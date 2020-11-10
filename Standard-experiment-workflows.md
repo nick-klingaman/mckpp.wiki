@@ -8,4 +8,4 @@ There are several standard experiments to perform with MetUM-GOML.  Typically, y
 
 [[ Change the atmospheric or oceanic resolution | change-resolution ]], because you want to run MetUM-GOML at a resolution that is not supported by the standard configuration.
 
-Further instructions for 
+Further instructions for each of these workflows can be found on the pages above.
