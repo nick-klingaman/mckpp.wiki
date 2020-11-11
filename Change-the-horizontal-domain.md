@@ -20,7 +20,7 @@ The MC-KPP horizontal domain is defined at compile time.  Thus, modifying it req
   * `NY` is the number of gridpoints in the MC-KPP domain in the y direction
   * `NX_GLOBE` is the number of gridpoints globally in the x direction (i.e., the MetUM global longitude grid)
   * `NY_GLOBE` is the number of gridpoints globally in the y direction (i.e., the MetUM global latitude grid)
-* Add your new file to the repository with `svn add [file]`
+* Add your new file to the repository with `svn add [file]` and commit your changes to the puma repository.
 
 ### Modifying the MetUM-GOML Rose suite
 
