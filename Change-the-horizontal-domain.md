@@ -24,4 +24,16 @@ The MC-KPP horizontal domain is defined at compile time.  Thus, modifying it req
 
 ### Modifying the MetUM-GOML Rose suite
 
-The [[ standard MetUM-GOML Rose suites | Standard-MetUM-GOML-rose-suites ]]
+Starting from one of the [[ standard MetUM-GOML Rose suites | Standard-MetUM-GOML-rose-suites ]], you will need to
+
+1. In ``rose_suite.conf``  
+  a. Change `KPP_DOMAIN` in to the name you gave your [domain] in the step above.  The name must match so that FCM can find the correct parameter.inc file when compiling KPP.  
+  b. Ensure that `KPP_RESOLUTION` is set to the [resolution] you used in the step above.  Normally, this is the same as the MetUM atmospheric resolution.
+If you use the GUI Rose suite editor, your ``KPP_DOMAIN`` (and possibly ``KPP_RESOLUTION``) will not be available as choices in ``suite conf --> Build and run``.  You can add these as choices by editing ``meta/rose-meta.conf``.
+
+2. Under ``coupled -> namelist -> KPP Namelist -> Horizontal and Vertical Domain`` (or in the ``NAME_DOMAIN`` section of ``app/coupled/rose-app.conf``):  
+  a. Change ``alat`` and ``alon`` to the first (southernmost) latitude and first longitude (from east to west) of the domain over which you want to run KPP.  Recall that this is not necessarily the same domain as the region in which you want to couple KPP to the atmosphere.
+  b. Ensure that ``delta_lat`` and ``delta_lon`` are correct for your horizontal resolution.  If you are not changing the KPP horizontal resolution from the resolution already configured in the suite, you do not need to change these settings.
+
+3. Under ``coupled -> namelist -> KPP Namelist -> Coupling Controls`` (or in the ``NAME_COUPLE`` section of ``app/coupled/rose-app.conf``):
+  a. Change ``ifirst`` and ``ilast`` to the **indices** of the first (smallest longitude in degrees east) and last (largest longitude in degrees east) **coupled** gridpoints on the atmospheric grid.
