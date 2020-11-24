@@ -45,6 +45,8 @@ To alter the coupled region, you will need to produce a new coupling weight anci
 
 The `kpp_cplwght_seaice.py` script requires the MetUM land-fraction file (in netCDF) and a sea-ice climatology.  Both of these must be at the same horizontal resolution as MC-KPP.
 
+When you run the `kpp_cplwght_seaice.py` script, it will output the values of four parameters that you will need when editing your MetUM-GOML Rose suite: `ifirst`, `ilast`, `jfirst` and `jlast`.  These are the first and last longitude and latitude points, respectively, in the coupled region.
+
 ### Altering the MC-KPP horizontal domain
 
 If your new coupling region fits entirely inside the standard near-global coupling region (i.e., you are not extending the near-global coupling region to the north or south), then you do not need to follow this step.  You may still wish to follow it to reduce the memory MC-KPP requires, particularly if you are running at a high horizontal resolution (higher than N216).
@@ -53,7 +55,11 @@ If you need to change the horizontal domain, you should follow [[ these instruct
 
 ## Running with your new coupling-weight file
 
-To include your new coupling-weight ancillary file, you will need to add the path to the file in the MetUM-GOML Rose suite under:
-"KPP Namelist" --> "Coupling Controls" --> "cplwght_file"
+To include your new coupling-weight ancillary file and adjust the coupling domain, you will need to edit `coupled -> namelist -> KPP Namelist -> Coupling Controls`: 
 
-Also, make sure that "l_cplwght" in the same panel is set to TRUE.
+* `cplwght_file`: Add the path to your coupling weight file on the HPC.
+* `l_cplwght`: Ensure this is set to `TRUE`.
+* `ifirst`, `ilast`, `jfirst` and `jlast`: Use the values provided by the `kpp_cplwght_seaice.py` script, if you used it.  If you did not use it, you will need to insert the **indices** of the first and last coupled points, in x (longitude) and y (latitude) respectively, on the **atmospheric grid**.  Note that these are the indices, not the values in degrees.  Also note that MC-KPP is written in Fortran, so these indices are 1-based.  Finally, note that these are the indices on the atmospheric grid, not the KPP horizontal domain.  In other words, you must specify the indices corresponding to the smallest and largest longitudes (in degrees east) and the southernmost and northernmost latitudes, respectively, at which MC-KPP is coupled to the atmosphere.  If your coupling region is not rectangular (e.g., it has a ragged edge along the sea ice), these indices should be the maximum extent of the domain (i.e., the smallest or largest values in any row or column).
+
+Also, make sure that `l_cplwght` in the same panel is set to TRUE.
+
