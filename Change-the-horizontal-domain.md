@@ -32,8 +32,13 @@ Starting from one of the [[ standard MetUM-GOML Rose suites | Standard-MetUM-GOM
 If you use the GUI Rose suite editor, your ``KPP_DOMAIN`` (and possibly ``KPP_RESOLUTION``) will not be available as choices in ``suite conf --> Build and run``.  You can add these as choices by editing ``meta/rose-meta.conf``.
 
 2. Under ``coupled -> namelist -> KPP Namelist -> Horizontal and Vertical Domain`` (or in the ``NAME_DOMAIN`` section of ``app/coupled/rose-app.conf``):  
-  a. Change ``alat`` and ``alon`` to the first (southernmost) latitude and first longitude (from east to west) of the domain over which you want to run KPP.  Recall that this is not necessarily the same domain as the region in which you want to couple KPP to the atmosphere.
+  a. Change ``alat`` and ``alon`` to the first (southernmost) latitude and first longitude (from east to west) of the domain over which you want to run KPP.  Recall that this is not necessarily the same domain as the region in which you want to couple KPP to the atmosphere.  
   b. Ensure that ``delta_lat`` and ``delta_lon`` are correct for your horizontal resolution.  If you are not changing the KPP horizontal resolution from the resolution already configured in the suite, you do not need to change these settings.
 
-3. Under ``coupled -> namelist -> KPP Namelist -> Coupling Controls`` (or in the ``NAME_COUPLE`` section of ``app/coupled/rose-app.conf``):
-  a. Change ``ifirst`` and ``ilast`` to the **indices** of the first (smallest longitude in degrees east) and last (largest longitude in degrees east) **coupled** gridpoints on the atmospheric grid.
+3. Under ``coupled -> namelist -> KPP Namelist -> Coupling Controls`` (or in the ``NAME_COUPLE`` section of ``app/coupled/rose-app.conf``):  
+  a. Change ``ifirst`` and ``ilast`` to the **indices** of the first (smallest longitude in degrees east) and last (largest longitude in degrees east) **coupled** gridpoints on the **atmospheric grid**.  Note that KPP is written in Fortran, so these indices are 1-based.  Note that these are the indices on the atmospheric grid, not the indices on your KPP domain.
+  b. Similarly, change ``jfirst`` and ``jlast`` to the **indices** of the first (southernmost) and last (northernmost) **coupled** gridpoints on the **atmospheric grid**.
+
+4. Ensure that all of the KPP ancillary files you need to use include data for all points within your domain.  The ancillary files can include data outside your domain; KPP will slice out your domain accordingly.
+
+Once you have completed the above steps, you should be ready to run a MetUM-GOML simulation with your new KPP horizontal domain.
