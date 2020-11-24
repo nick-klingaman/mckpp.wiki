@@ -61,5 +61,3 @@ To include your new coupling-weight ancillary file and adjust the coupling domai
 * `l_cplwght`: Ensure this is set to `TRUE`.
 * `ifirst`, `ilast`, `jfirst` and `jlast`: Use the values provided by the `kpp_cplwght_seaice.py` script, if you used it.  If you did not use it, you will need to insert the **indices** of the first and last coupled points, in x (longitude) and y (latitude) respectively, on the **atmospheric grid**.  Note that these are the indices, not the values in degrees.  Also note that MC-KPP is written in Fortran, so these indices are 1-based.  Finally, note that these are the indices on the atmospheric grid, not the KPP horizontal domain.  In other words, you must specify the indices corresponding to the smallest and largest longitudes (in degrees east) and the southernmost and northernmost latitudes, respectively, at which MC-KPP is coupled to the atmosphere.  If your coupling region is not rectangular (e.g., it has a ragged edge along the sea ice), these indices should be the maximum extent of the domain (i.e., the smallest or largest values in any row or column).
 
-Also, make sure that `l_cplwght` in the same panel is set to TRUE.
-
