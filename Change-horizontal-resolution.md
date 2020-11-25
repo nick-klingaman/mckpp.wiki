@@ -5,4 +5,4 @@ Changing the horizontal resolution of MC-KPP is not a trivial task, particularly
 
 Once you have completed those steps, including the edits to your MetUM-GOML Rose suite, you will also need to create several MC-KPP ancillary files at your chosen resolution.  Specifications for these ancillary files can be found on the [[ KPP trac pages | https://puma.nerc.ac.uk/trac/KPP_ocean/wiki/AncillaryFiles ]]:
 
-* 
+* Generating remapping files
